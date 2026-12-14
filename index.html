@@ -3,78 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Test Dashboard</title>
+  <title>2win — Gaming & Sports Hub</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; min-height: 100vh; }
-    header { background: #1e293b; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
-    nav button { background: transparent; color: #cbd5e1; border: none; margin-left: 1rem; cursor: pointer; font-size: 1rem; padding: 0.5rem 0.75rem; border-radius: 6px; }
-    nav button.active, nav button:hover { background: #3b82f6; color: #fff; }
-    main { flex: 1; padding: 2rem; max-width: 900px; margin: 0 auto; width: 100%; }
-    .card { background: #1e293b; padding: 1.5rem; border-radius: 12px; border: 1px solid #334155; margin-bottom: 1.5rem; }
-    .btn-primary { background: #3b82f6; color: white; border: none; padding: 0.75rem 1.25rem; border-radius: 8px; cursor: pointer; font-weight: 600; margin-top: 1rem; }
-    .btn-primary:hover { background: #2563eb; }
-    .hidden { display: none; }
-    .status { margin-top: 1rem; font-size: 0.9rem; color: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #090d16; color: #ffffff; min-height: 100vh; }
+
+    /* Top Header */
+    header {
+      background: #111827;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1f2937;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .nav-links button {
+      background: transparent;
+      color: #9ca3af;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-links button.active, .nav-links button:hover {
+      background: #1e293b;
+      color: #38bdf8;
+    }
+    .header-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .btn-demo {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .btn-accent:hover { opacity: 0.92; }
+
+    /* Main Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+
+    /* Promo Banner */
+    .hero-banner {
+      background: linear-gradient(120deg, #1e3a8a 0%, #0f172a 60%, #0284c7 100%);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #1d4ed8;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .hero-text h1 { font-size: 2.2rem; margin-bottom: 0.6rem; }
+    .hero-text p { color: #cbd5e1; font-size: 1.05rem; max-width: 520px; margin-bottom: 1.25rem; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Quick Category Pills */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+    .section-header h2 { font-size: 1.35rem; }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .game-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .game-card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+    .card-thumb {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .thumb-1 { background: linear-gradient(135deg, #1d4ed8, #4f46e5); }
+    .thumb-2 { background: linear-gradient(135deg, #059669, #0d9488); }
+    .thumb-3 { background: linear-gradient(135deg, #b45309, #dc2626); }
+    .thumb-4 { background: linear-gradient(135deg, #7c3aed, #db2777); }
+    .card-body { padding: 1rem; }
+    .card-tag { font-size: 0.75rem; color: #38bdf8; text-transform: uppercase; font-weight: 700; }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin: 0.3rem 0 0.8rem; }
+    .card-btn {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: none;
+      background: #1e293b;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .card-btn:hover { background: #2563eb; }
+
+    /* Live Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 200;
+    }
   </style>
   <script src="https://jsdelivr.net"></script>
 </head>
 <body>
 
+  <!-- Top Navigation -->
   <header>
-    <h2>TestApp</h2>
-    <nav>
-      <button class="active" onclick="showTab('home', this)">Home</button>
-      <button onclick="showTab('features', this)">Features</button>
-      <button onclick="showTab('database', this)">Database Test</button>
+    <div class="logo">2win</div>
+    <nav class="nav-links">
+      <button class="active" onclick="filterCategory('all', this)">Home</button>
+      <button onclick="filterCategory('sports', this)">Sports</button>
+      <button onclick="filterCategory('arcade', this)">Arcade Games</button>
+      <button onclick="filterCategory('live', this)">Live Arena</button>
+      <button onclick="filterCategory('promos', this)">Bonuses</button>
     </nav>
+    <div class="header-actions">
+      <button class="btn-demo" onclick="trackAction('Demo Mode Opened')">Demo Balance: 10,000</button>
+      <button class="btn-accent" onclick="trackAction('Bonus Claimed')">Claim Bonus</button>
+    </div>
   </header>
 
-  <main>
-    <section id="home" class="card">
-      <h1>Welcome to Your Test Site</h1>
-      <p style="margin-top: 0.5rem; color: #94a3b8;">This is an original, interactive starter layout ready for Vercel and Supabase.</p>
-      <button class="btn-primary" onclick="showTab('database', document.querySelectorAll('nav button')[2])">Test Supabase Connection</button>
+  <div class="container">
+    <!-- Hero Promo Banner -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <span class="hero-badge">2WIN WELCOME OFFER</span>
+        <h1>Play Smart. Win Big on 2win.</h1>
+        <p>Explore live match trackers, instant arcade challenges, and daily rewards in one fast dark-mode hub.</p>
+        <button class="btn-accent" onclick="trackAction('Hero Play Now Clicked')">Explore All Games</button>
+      </div>
+      <div style="background: rgba(15,23,42,0.7); padding: 1.5rem; border-radius: 12px; border: 1px solid #334155; min-width: 240px;">
+        <div style="color: #94a3b8; font-size: 0.85rem;">DAILY REWARD POOL</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin: 0.3rem 0;">+500% Bonus</div>
+        <div style="font-size: 0.85rem; color: #cbd5e1;">Instant demo credits active</div>
+      </div>
     </section>
 
-    <section id="features" class="card hidden">
-      <h1>Interactive Features</h1>
-      <p style="margin-top: 0.5rem; color: #94a3b8;">All navigation buttons switch views instantly without reloading the page.</p>
-      <button class="btn-primary" onclick="alert('Interactive button works!')">Trigger Action</button>
-    </section>
+    <!-- Games & Matches Grid -->
+    <div class="section-header">
+      <h2 id="grid-title">Popular on 2win</h2>
+      <span style="color: #94a3b8; font-size: 0.9rem;">Click any card to test interaction</span>
+    </div>
 
-    <section id="database" class="card hidden">
-      <h1>Supabase Connection Test</h1>
-      <p style="margin-top: 0.5rem; color: #94a3b8;">Click the button below to log a test event to your Supabase table without any forms.</p>
-      <button class="btn-primary" onclick="logTestClick()">Record Button Click in Supabase</button>
-      <p id="status-msg" class="status"></p>
-    </section>
-  </main>
+    <div class="grid" id="cards-grid">
+      <div class="game-card" data-category="arcade">
+        <div class="card-thumb thumb-1">🚀</div>
+        <div class="card-body">
+          <div class="card-tag">Instant Arcade</div>
+          <div class="card-title">Sky Rocket Multiplier</div>
+          <button class="card-btn" onclick="trackAction('Launched Sky Rocket')">Play Demo</button>
+        </div>
+      </div>
+
+      <div class="game-card" data-category="sports">
+        <div class="card-thumb thumb-2">⚽</div>
+        <div class="card-body">
+          <div class="card-tag">Live Match Hub</div>
+          <div class="card-title">Premier League Live</div>
+          <button class="card-btn" onclick="trackAction('Opened Premier League')">View Odds</button>
+        </div>
+      </div>
+
+      <div class="game-card" data-category="live">
+        <div class="card-thumb thumb-3">🎲</div>
+        <div class="card-body">
+          <div class="card-tag">Live Arena</div>
+          <div class="card-title">Speed Dice Arena</div>
+          <button class="card-btn" onclick="trackAction('Joined Speed Dice')">Join Table</button>
+        </div>
+      </div>
+
+      <div class="game-card" data-category="promos">
+        <div class="card-thumb thumb-4">🎁</div>
+        <div class="card-body">
+          <div class="card-tag">Daily Promo</div>
+          <div class="card-title">Cashback Booster</div>
+          <button class="card-btn" onclick="trackAction('Activated Cashback')">Activate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast"></div>
 
   <script>
-    function showTab(tabId, btn) {
-      document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById(tabId).classList.remove('hidden');
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    // Filter Cards by Top Navigation Tab
+    function filterCategory(category, btn) {
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.game-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('grid-title').textContent =
+        category === 'all' ? 'Popular on 2win' : btn.textContent + ' — 2win';
     }
 
-    const SUPABASE_URL = 'https://supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_FY2WY13JCFS-wcqnbcAPsA_zNZsTncp';
+    // Supabase Setup (Optional: add your keys when ready)
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const supabaseClient = (SUPABASE_URL !== 'YOUR_SUPABASE_URL')
+      ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    // Button Click Handler + Supabase Event Logger
+    async function trackAction(actionName) {
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      toast.textContent = '2win Action: ' + actionName;
 
-    async function logTestClick() {
-      const statusEl = document.getElementById('status-msg');
-      statusEl.textContent = 'Sending test ping...';
-      
-      const { error } = await supabaseClient
-        .from('test_events')
-        .insert([{ event_name: 'button_clicked' }]);
+      if (supabaseClient) {
+        await supabaseClient.from('test_events').insert([{ event_name: actionName }]);
+      }
 
-      statusEl.textContent = error
-        ? 'Error: ' + error.message
-        : 'Success! Event saved to Supabase.';
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
     }
   </script>
 </body>
