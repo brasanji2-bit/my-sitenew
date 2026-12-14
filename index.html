@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Test Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background: #1e293b; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    nav button { background: transparent; color: #cbd5e1; border: none; margin-left: 1rem; cursor: pointer; font-size: 1rem; padding: 0.5rem 0.75rem; border-radius: 6px; }
+    nav button.active, nav button:hover { background: #3b82f6; color: #fff; }
+    main { flex: 1; padding: 2rem; max-width: 900px; margin: 0 auto; width: 100%; }
+    .card { background: #1e293b; padding: 1.5rem; border-radius: 12px; border: 1px solid #334155; margin-bottom: 1.5rem; }
+    .btn-primary { background: #3b82f6; color: white; border: none; padding: 0.75rem 1.25rem; border-radius: 8px; cursor: pointer; font-weight: 600; margin-top: 1rem; }
+    .btn-primary:hover { background: #2563eb; }
+    .hidden { display: none; }
+    .status { margin-top: 1rem; font-size: 0.9rem; color: #38bdf8; }
+  </style>
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+  <header>
+    <h2>TestApp</h2>
+    <nav>
+      <button class="active" onclick="showTab('home', this)">Home</button>
+      <button onclick="showTab('features', this)">Features</button>
+      <button onclick="showTab('database', this)">Database Test</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="card">
+      <h1>Welcome to Your Test Site</h1>
+      <p style="margin-top: 0.5rem; color: #94a3b8;">This is an original, interactive starter layout ready for Vercel and Supabase.</p>
+      <button class="btn-primary" onclick="showTab('database', document.querySelectorAll('nav button')[2])">Test Supabase Connection</button>
+    </section>
+
+    <section id="features" class="card hidden">
+      <h1>Interactive Features</h1>
+      <p style="margin-top: 0.5rem; color: #94a3b8;">All navigation buttons switch views instantly without reloading the page.</p>
+      <button class="btn-primary" onclick="alert('Interactive button works!')">Trigger Action</button>
+    </section>
+
+    <section id="database" class="card hidden">
+      <h1>Supabase Connection Test</h1>
+      <p style="margin-top: 0.5rem; color: #94a3b8;">Click the button below to log a test event to your Supabase table without any forms.</p>
+      <button class="btn-primary" onclick="logTestClick()">Record Button Click in Supabase</button>
+      <p id="status-msg" class="status"></p>
+    </section>
+  </main>
+
+  <script>
+    function showTab(tabId, btn) {
+      document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_FY2WY13JCFS-wcqnbcAPsA_zNZsTncp';
+
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function logTestClick() {
+      const statusEl = document.getElementById('status-msg');
+      statusEl.textContent = 'Sending test ping...';
+      
+      const { error } = await supabaseClient
+        .from('test_events')
+        .insert([{ event_name: 'button_clicked' }]);
+
+      statusEl.textContent = error
+        ? 'Error: ' + error.message
+        : 'Success! Event saved to Supabase.';
+    }
+  </script>
+</body>
+</html>
